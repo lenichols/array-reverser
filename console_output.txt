@@ -1,0 +1,121 @@
+/Users/lenichols/Documents/CTU/CS627/ArrayReverser/cmake-build-debug/ArrayReverser
+
+**********************************************
+*  INPLACE ARRAY REVERSAL ALGORITHM         *
+*  Mobile Audio App                 *
+**********************************************
+
+==========================================
+  PART 1: ALGORITHM DEMONSTRATION
+==========================================
+
+Standard swap:
+  Before: {1, 2, 3, 4, 5}
+  After : {5, 4, 3, 2, 1}
+  Swaps: 2
+
+XOR swap (no temp variable):
+  Before: {10, 20, 30, 40, 50, 60}
+  After : {60, 50, 40, 30, 20, 10}
+  Swaps: 3
+
+==========================================
+  PART 2: COMPLEXITY ANALYSIS
+==========================================
+
+TIME COMPLEXITY
+---------------
+Counting operations:
+
+  int left = 0              -> 1
+  int right = size - 1      -> 1
+  while (left < right)      -> n/2 + 1
+  swap (3 assignments)      -> 3 * n/2
+  left++, right--           -> 2 * n/2
+
+Total: T(n) = 2 + (n/2 + 1) + 3(n/2) + 2(n/2)
+           = 3 + 3n
+
+Result: T(n) = 3n + 3 -> O(n) LINEAR
+
+SPACE COMPLEXITY
+----------------
+Est Memory used:
+
+  Input array:    n locations
+  left index:     1 location
+  right index:    1 location
+  hold (temp):    1 location
+  --------------------------
+  Total:          n + 3 locations
+
+Auxiliary space: O(1) CONSTANT
+
+
+==========================================
+  PART 3: RUNTIME BENCHMARKS
+==========================================
+
+Running 500 trials per size...
+
+  Size (n)       Time (us)    Swaps
+------------------------------------
+       500           2.987       250
+      1000           6.287       500
+      1500           9.081       750
+      2000          12.278      1000
+      2500          13.014      1250
+      5000          25.244      2500
+      7500          38.337      3750
+     10000          49.416      5000
+
+Data saved to: runtime_data.csv
+
+==========================================
+  CARTESIAN PLANE PLOT
+==========================================
+
+                        Runtime T(n) vs Input Size n
+
+  T(n) us
+    ^
+  54.4 |
+       |
+       |                                                          *
+       |
+       |
+       |                                          *
+       |
+       |
+       |
+  27.2 |                           *
+       |
+       |
+       |
+       |         *  *
+       |      *
+       |   *
+       |*
+   0.0 +-----------------------------------------------------------
+       500                            5250                         10000
+                              n -->
+
+       Legend: * = data point
+
+  Linear Regression Analysis (Could be wrong - check):
+  ---------------------------
+  Best fit: T(n) = 0.004836 * n + 1.445
+  R-squared: 0.9983
+  Interpretation: Excellent linear fit - confirms O(n)
+
+==========================================
+  FINAL SUMMARY
+==========================================
+
+  Algorithm:        Two-pointer in-place swap
+  Time Complexity:  T(n) = 3n + 3 -> O(n)
+  Space Complexity: O(1) auxiliary
+  Mobile Ready:     Yes
+
+
+Process finished with exit code 0
